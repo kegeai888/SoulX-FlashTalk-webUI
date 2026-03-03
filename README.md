@@ -17,6 +17,8 @@
 <a href='https://huggingface.co/Soul-AILab/SoulX-FlashTalk-14B'><img src='https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-blue'></a>
 </div>
 
+## 📦 WebUI Repository
+- GitHub: https://github.com/kegeai888/SoulX-FlashTalk-webUI
 
 ## 🔥 News
 - **2026.02.12** - We have released the [SoulX-FlashHead](https://github.com/Soul-AILab/SoulX-FlashHead), which is a streaming talking head project that achieves real-time performance on consumer GPUs (e.g., RTX 4090/5090).

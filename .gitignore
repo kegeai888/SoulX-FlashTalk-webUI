@@ -1,7 +1,13 @@
 .DS_store
 .vscode
 __pycache__/
+.ipynb_checkpoints/
 logs/
 assets/
 sample_results/
 models/
+
+# Local/private docs or scripts (do not push)
+CLAUDE.md
+todo.md
+cc.sh

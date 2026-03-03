@@ -18,3 +18,5 @@ decord
 xformers==0.0.31
 librosa
 optimum-quanto==0.2.6
+psutil
+PyYAML
