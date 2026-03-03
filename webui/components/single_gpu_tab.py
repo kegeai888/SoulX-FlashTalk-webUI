@@ -235,8 +235,8 @@ def create_single_gpu_tab():
                 )
 
                 with gr.Row():
-                    seed = gr.Number(label="随机种子", value=9999, precision=0)
-                    cpu_offload = gr.Checkbox(label="CPU Offload (降低 VRAM 至 40G)", value=False)
+                    seed = gr.Number(label="随机种子 (-1为随机)", value=-1, precision=0)
+                    cpu_offload = gr.Checkbox(label="CPU Offload (降低 VRAM 至 40G)", value=True)
 
                 run_btn = gr.Button("🚀 开始生成", variant="primary", size="lg")
 
@@ -254,6 +254,44 @@ def create_single_gpu_tab():
             fn=lambda x: x,
             inputs=[output_video],
             outputs=[output_file]
+        )
+
+        # 样例展示区域
+        gr.Markdown("---")
+        gr.Markdown("### 📦 样例素材")
+        gr.Markdown("点击下方样例可快速加载到上方输入框")
+
+        with gr.Row():
+            with gr.Column(scale=1):
+                gr.Markdown("**图像样例**")
+                example_image_display = gr.Image(
+                    value=examples.get("image"),
+                    label="man.png",
+                    height=200,
+                    interactive=False
+                )
+                load_image_btn = gr.Button("📥 加载此图像", size="sm")
+
+            with gr.Column(scale=1):
+                gr.Markdown("**音频样例**")
+                example_audio_display = gr.Audio(
+                    value=examples.get("audio"),
+                    label="test.mp3",
+                    interactive=False
+                )
+                load_audio_btn = gr.Button("📥 加载此音频", size="sm")
+
+        # 绑定加载按钮事件
+        load_image_btn.click(
+            fn=lambda: examples.get("image"),
+            inputs=[],
+            outputs=[cond_image]
+        )
+
+        load_audio_btn.click(
+            fn=lambda: examples.get("audio"),
+            inputs=[],
+            outputs=[audio_file]
         )
 
 

@@ -78,7 +78,7 @@ def get_example_files() -> dict:
 
     return {
         "image": str(examples_dir / "man.png") if (examples_dir / "man.png").exists() else None,
-        "audio": str(examples_dir / "cantonese_16k.wav") if (examples_dir / "cantonese_16k.wav").exists() else None,
+        "audio": str(examples_dir / "test.mp3") if (examples_dir / "test.mp3").exists() else None,
     }
 
 
